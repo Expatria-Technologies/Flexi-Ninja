@@ -784,7 +784,11 @@ void udp_io_process_recv(void *arg, long period)
             int32_t actual = rx_buffer->stepgen_position[i];
             int32_t delta = actual - d->last_actual_position[i];
             d->last_actual_position[i] = actual;
-            if (*d->scale[i] < 1.0f) *d->scale[i] = 1.0f;
+            {
+                float s = *d->scale[i];
+                if (fabsf(s) < 1.0f) s = (s < 0.0f) ? -1.0f : 1.0f;
+                *d->scale[i] = s;
+            }
             *d->feedback[i] += (float)delta / *d->scale[i];
 
             if (rx_buffer->stepgen_overflow & (1u << i)) {
