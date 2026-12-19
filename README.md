@@ -67,6 +67,10 @@ This diagram shows which HAL pins correspond to which connectors on the FlexiHAL
 - **ENC1**: High-speed PIO-based quadrature encoder. Tested to 500 kHz; will likely work at higher frequencies. Use this one as the primary encoder.
 - **ENC2**: GPIO IRQ-based encoder. Tested to 50 kHz. ENC2 can be disabled via the `enc_enabled` HAL pin, When it is disabled with `(flexi-ninja.encoder.ENC2.enabled = 0`, the pins on the ENC2 connector are available as `AUXIN0/1/2` inputs for general use.
 
+## Probe and Toolsetter
+
+- The probe and toolsetter inputs are handled through the FlexGPIO expander and the `flexi-ninja.input.PROBE_IRQ` pin. The input that drives the `PROBE_IRQ` pin is switched; which one is active depends on the state of the `flexi-ninja.probe-select` pin. If you only use one input, you can select which with a `setp flexi-ninja.probe-select` in your HAL configuration. The reference config includes mapping for M64 and M65 to allow you to switch between the probe and toolsetter in your chosen toolchange or probing routines. 
+
 ## Building Firmware
 
 PlatformIO is used for the firmware build system, it is recommended to use the PlatformIO plugin in VScode. Two build environments are available:
