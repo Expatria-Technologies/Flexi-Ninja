@@ -169,8 +169,10 @@ loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JO
    net program-is-paused => step_and.in1
    net single-step step_and.out => halui.program.step
 
-# Probe input - TODO, use the mask switching and IRQ properly.
-   net probe-input motion.probe-input <= flexi-ninja.input.PROBE
+# Probe input - PROBE_IRQ switches between the PROBE and TOOL inputs on the board using the probe-select pin.
+   net probe-input motion.probe-input <= flexi-ninja.input.PROBE_IRQ
+   # This will let us use M64 P1 and M65 P1 to switch the probe input in our toolchange routine. M64 to select the toolsetter, M65 to select the probe. 
+   net probe_select motion.digital-out-01 => flexi-ninja.probe-select
 
 # Tool Change
    # These are for axis, uncomment these and remove 'source qtdragon_hd.hal' from postgui_call_list.hal if using axis GUI.
